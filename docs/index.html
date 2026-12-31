@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supplementary figures for "A paradoxical finding regarding response properties of V1 complex cells"</title>
+  <link rel="stylesheet" href="./style.css?v=40">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <h1 class="page-title">Supplementary figures for <em> A paradoxical finding regarding response properties of V1 complex cells</em> (Chuang, Yun, & Olshausen 2026)</h1>
+    <section id="section-1">
+      <h1>1. Compute features via spike-triggered covariance</h1>
+      <p class="section-copy">
+        Following <a href="https://www.cell.com/neuron/fulltext/S0896-6273(05)00061-9?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0896627305000619%3Fshowall%3Dtrue" target="_blank" rel="noopener noreferrer">Touryan et al. 2005</a>, we compute the spike-triggered covariance (STC) on our model using natural images.
+        For five model units below, we animate the sparse coding basis functions and the significant eigenvectors from STC to show their respective subspaces; each animation shows a unit vector rotating in the subspace spanned by the basis functions or significant eigenvectors.
+        The bar plots indicate the eigenvalues of the STC matrix; the red dotted lines are a shuffled control baseline.
+      </p>
+      <div class="stc-board">
+        <div class="stc-ylabel">eigenvalue of<br>covariance matrix</div>
+        <div id="units" class="units"></div>
+      </div>
+    </section>
+    <section id="section-2">
+      <h1>2. Generate stimuli and compute contrast response</h1>
+      <p class="section-copy" id="copy-2">
+        We generate stimuli following <a href="https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.0030342" target="_blank" rel="noopener noreferrer">Felsen et al. 2005</a>.
+      </p>
+      <div id="match-copy">
+        <p class="section-copy" id="copy-2a">With significant eigenvectors $\mathbf{E}_1, \mathbf{E}_2$ and image patch $\mathbf{x}$, the feature contrasts are $c_1 = \mathbf{x}^{\top}\mathbf{E}_1, c_2 = \mathbf{x}^{\top}\mathbf{E}_2$.</p>
+        <p class="section-copy" id="copy-2c">The weights chosen for the significant eigenvectors are the feature contrasts $c_1, c_2$.</p>
+        <p class="section-copy" id="copy-2d">Press play to visualize the construction of the matched noise stimulus.</p>
+        <p class="section-copy" id="copy-2e">Pairs below span the range of contrast response functions (CRFs) across units.</p>
+        <p class="section-copy" id="copy-2f">The values plotted indicate the response of the model to natural stimuli vs matched noise stimuli.</p>
+        <p class="section-copy" id="copy-2g"> (Just five units shown here.)</p>
+      </div>
+      <div id="match" class="match"></div>
+    </section>
+    <section id="section-3">
+      <h1>3. A closer look at sparse coding inference dynamics</h1>
+      <p class="section-copy" id="copy-3">
+        To understand our results, we look at the dynamics of sparse coding inference for one unit (can select another from the dropdown).
+        We show inference for a subset of units on a natural image and its matched noise.
+        The dotted black line on the CRF plot on the right shows the feature contrast of this pair of patches.
+        The bar plots show the inferred amplitudes for the natural image and matched noise.
+        The first bar is the amplitude for the selected unit, and the remaining are for a subset of other units, sorted by the top drive $b_i = \mathbf{x}^{\top}\mathbf{E}_i$ (pale gray bars).
+        <br>
+        Press play to visualize the black bars (inferred amplitudes for the natural image) and green bars (inferred amplitudes for the matched noise) change over the course of inference.
+        Only a small subset of 400 units is shown.
+        Selecting 'typical contrast', 'strong inhibition', and 'weak inhibition' shows different matched stimulus pairs.
+        <br>
+        Inhibition here is $I_i = \frac{\mathbf{b}_{i}^{\top}}{\lVert \mathbf{b}_{i} \rVert_2} \sum_{j \neq i} \boldsymbol{\Phi}_{i}^{\top} \boldsymbol{\Phi}_j \mathbf{a}_j$, which is how much the selected unit's amplitude is suppressed by other units.
+        Inhibition onto a unit $i$ is high if its basis functions overlap in pixel space with others ($\boldsymbol{\Phi}_i^{\top}\boldsymbol{\Phi}_j$ is large) and other units' amplitudes ($\mathbf{a}_j$) are large.
+        The structure in natural images means that this inhibition term is usually higher than for matched noise.
+        Exceptions can be found in the 'weak inhibition' examples.
+        The bottom two traces show the amplitude and inhibition over inference steps.
+        <br>
+        Note: the first bar's drive is often slightly different for natural images versus matched noise because the stimuli are generated using the significant eigenvectors; they do not exactly recover the model's basis functions.
+      </p>
+      <div id="infer" class="infer"></div>
+    </section>
+  </main>
+  <script src="./app.js?v=36"></script>
+</body>
+</html>
